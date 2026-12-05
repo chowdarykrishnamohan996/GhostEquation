@@ -426,6 +426,7 @@ const LEARNED = {
 };
 
 let session = null;
+let inputNames = [];
 let inferenceVersion = 0;
 
 const stimValues = new Array(9).fill(0);
@@ -544,17 +545,30 @@ function applyState(stims, st) {
   runInference();
 }
 
+function pickInputName(candidates, fallback) {
+  for (const name of candidates) {
+    if (inputNames.includes(name)) return name;
+  }
+  return fallback;
+}
+
 async function runInference() {
   const version = ++inferenceVersion;
   if (!session) return;
 
   try {
+    const tName = pickInputName(["t"], "t");
+    const stimName = pickInputName(["stimuli"], "stimuli");
+    const rName = pickInputName(["R", "r"], "R");
+    const cName = pickInputName(["C", "c"], "C");
+    const gPrevName = pickInputName(["G_prev", "g_prev"], "G_prev");
+
     const feeds = {
-      t: new ort.Tensor("float32", Float32Array.from([stateValues.t]), [1, 1]),
-      stimuli: new ort.Tensor("float32", Float32Array.from(stimValues), [1, 9]),
-      r: new ort.Tensor("float32", Float32Array.from([stateValues.R]), [1, 1]),
-      c: new ort.Tensor("float32", Float32Array.from([stateValues.C]), [1, 1]),
-      g_prev: new ort.Tensor("float32", Float32Array.from([stateValues.G_prev]), [1, 1])
+      [tName]: new ort.Tensor("float32", Float32Array.from([stateValues.t]), [1, 1]),
+      [stimName]: new ort.Tensor("float32", Float32Array.from(stimValues), [1, 9]),
+      [rName]: new ort.Tensor("float32", Float32Array.from([stateValues.R]), [1, 1]),
+      [cName]: new ort.Tensor("float32", Float32Array.from([stateValues.C]), [1, 1]),
+      [gPrevName]: new ort.Tensor("float32", Float32Array.from([stateValues.G_prev]), [1, 1])
     };
 
     const results = await session.run(feeds);
@@ -582,7 +596,11 @@ async function init() {
       "./adaptive_ghost_observer.onnx",
       { executionProviders: ["wasm"] }
     );
-    statusMsg.textContent = "Loaded adaptive_ghost_observer.onnx + adaptive_ghost_observer.onnx.data";
+    inputNames = session.inputNames || [];
+    statusMsg.textContent =
+      "Loaded adaptive_ghost_observer.onnx + adaptive_ghost_observer.onnx.data (inputs: " +
+      inputNames.join(", ") +
+      ")";
     runInference();
   } catch (err) {
     statusMsg.textContent =
