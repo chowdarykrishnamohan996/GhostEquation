@@ -1,14 +1,12 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090d14">
-<title>Ghost Equation | Research & Experiments</title>
+<title>The Ghost Equation | Adaptive System Identification</title>
 
 <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web/dist/ort.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
 <style>
 :root {
@@ -24,21 +22,17 @@
 }
 
 * { box-sizing:border-box; }
-
 html { scroll-behavior:smooth; }
 
 body {
   margin:0;
-  background:
-    radial-gradient(ellipse at 50% -20%,#173047 0%,transparent 55%),
-    var(--bg);
+  background:radial-gradient(ellipse at 50% -20%,#173047 0%,transparent 55%),var(--bg);
   color:var(--text);
   font-family:Inter,system-ui,-apple-system,sans-serif;
   line-height:1.6;
 }
 
 a { color:inherit; text-decoration:none; }
-
 button,input { font:inherit; }
 
 button {
@@ -66,12 +60,12 @@ nav {
   justify-content:space-between;
   align-items:center;
   padding:20px 0;
-  border-bottom:1px solid #263448;
+  border-bottom:1px solid var(--border);
   gap:15px;
 }
 
 .logo {
-  font-size:1.1rem;
+  font-size:1.05rem;
   font-weight:800;
   letter-spacing:2px;
 }
@@ -88,7 +82,7 @@ nav {
 .navlinks a:hover { color:var(--accent); }
 
 .hero {
-  padding:95px 0 75px;
+  padding:80px 0 60px;
   text-align:center;
 }
 
@@ -101,21 +95,19 @@ nav {
 }
 
 .hero h1 {
-  font-size:clamp(3rem,8vw,6rem);
-  line-height:1;
-  letter-spacing:-4px;
-  margin:20px 0;
+  font-size:clamp(2.8rem,7.5vw,5.5rem);
+  line-height:1.02;
+  letter-spacing:-3px;
+  margin:18px 0;
 }
 
-.hero h1 span {
-  color:var(--accent);
-}
+.hero h1 span { color:var(--accent); }
 
 .hero p {
   color:var(--muted);
-  max-width:650px;
-  margin:20px auto;
-  font-size:1.05rem;
+  max-width:680px;
+  margin:16px auto;
+  font-size:1.02rem;
 }
 
 .hero-actions {
@@ -123,7 +115,7 @@ nav {
   justify-content:center;
   gap:12px;
   flex-wrap:wrap;
-  margin-top:30px;
+  margin-top:26px;
 }
 
 .primary {
@@ -138,23 +130,11 @@ nav {
   color:#071411;
 }
 
-.section {
-  padding:55px 0;
-}
+.section { padding:48px 0; }
 
-.section-heading {
-  margin-bottom:25px;
-}
-
-.section-heading h2 {
-  font-size:1.9rem;
-  margin:0 0 5px;
-}
-
-.section-heading p {
-  color:var(--muted);
-  margin:0;
-}
+.section-heading { margin-bottom:22px; }
+.section-heading h2 { font-size:1.85rem; margin:0 0 4px; }
+.section-heading p { color:var(--muted); margin:0; }
 
 .card {
   background:linear-gradient(145deg,var(--panel),#101722);
@@ -164,7 +144,7 @@ nav {
   margin-bottom:20px;
 }
 
-.card h3 { margin-top:0; }
+.card h3 { margin:0 0 12px; }
 
 .grid {
   display:grid;
@@ -172,137 +152,55 @@ nav {
   gap:15px;
 }
 
-.feature {
-  background:var(--panel);
+.eq-box {
+  background:#0c131d;
   border:1px solid var(--border);
-  border-radius:13px;
-  padding:20px;
-}
-
-.feature h3 { margin:0 0 8px; }
-
-.feature p {
-  color:var(--muted);
-  margin:0;
-  font-size:.92rem;
-}
-
-.tag {
-  display:inline-block;
-  border:1px solid #28635e;
-  color:var(--accent);
-  padding:4px 10px;
-  border-radius:30px;
-  font-size:.75rem;
+  border-radius:11px;
+  padding:14px 16px;
   margin-bottom:12px;
+  overflow-x:auto;
+}
+
+.eq-title {
+  color:var(--accent);
+  font-size:.82rem;
+  font-weight:700;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  margin-bottom:6px;
+}
+
+.eq-formula {
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.92rem;
+  color:var(--text);
+  white-space:nowrap;
 }
 
 .muted { color:var(--muted); }
 
-.dropzone {
-  border:2px dashed #40536c;
-  border-radius:13px;
-  padding:35px 15px;
-  text-align:center;
-  background:#0d1520;
-  transition:.2s;
-}
-
-.dropzone.dragover {
-  border-color:var(--accent);
-  background:#102a2a;
-}
-
-.dropzone strong {
-  display:block;
-  font-size:1.1rem;
-  margin-bottom:5px;
-}
-
-.dropzone p {
-  color:var(--muted);
-  margin:5px 0 15px;
-  font-size:.9rem;
-}
-
-.documents {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:12px;
-  margin-top:20px;
-}
-
-.doc {
-  border:1px solid var(--border);
-  background:#101925;
-  border-radius:10px;
-  padding:15px;
-}
-
-.doc small {
-  color:var(--accent);
-  text-transform:uppercase;
-  font-size:.7rem;
-  letter-spacing:1px;
-}
-
-.doc h4 { margin:7px 0; }
-
-.doc p {
-  color:var(--muted);
-  font-size:.85rem;
-  margin:0 0 12px;
-  overflow-wrap:anywhere;
-}
-
-.doc-actions {
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-}
-
-.doc-actions button { font-size:.8rem; }
-
-.viewer {
-  display:none;
-  margin-top:20px;
-  border:1px solid var(--border);
-  border-radius:12px;
-  overflow:hidden;
-  background:#080c12;
-}
-
-.viewer-header {
+.header-row {
   display:flex;
   justify-content:space-between;
   align-items:center;
-  padding:12px 15px;
-  background:var(--panel2);
-  gap:10px;
+  flex-wrap:wrap;
+  gap:14px;
 }
 
-.viewer-content {
-  padding:18px;
-  max-height:650px;
-  overflow:auto;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-  color:#d7e2f1;
+.metrics {
+  display:flex;
+  gap:22px;
+  flex-wrap:wrap;
+  align-items:flex-end;
 }
 
-.viewer iframe {
-  width:100%;
-  height:650px;
-  border:0;
-  background:white;
-}
-
-.prob-box { text-align:right; }
+.metric { text-align:right; }
+.metric small { display:block; color:var(--muted); font-size:.75rem; }
+.metric strong { font-size:1.35rem; font-variant-numeric:tabular-nums; }
 
 .prob-val {
-  font-size:2.5rem;
+  font-size:2.4rem !important;
   font-weight:800;
-  font-variant-numeric:tabular-nums;
 }
 
 .bar-bg {
@@ -311,7 +209,7 @@ nav {
   border:1px solid var(--border);
   border-radius:99px;
   overflow:hidden;
-  margin-top:15px;
+  margin-top:14px;
 }
 
 .bar-fill {
@@ -356,7 +254,7 @@ input[type=range] {
 
 footer {
   border-top:1px solid var(--border);
-  padding:30px 0;
+  padding:28px 0;
   color:var(--muted);
   font-size:.85rem;
   text-align:center;
@@ -364,118 +262,78 @@ footer {
 
 @media(max-width:650px) {
   .navlinks { gap:12px; font-size:.8rem; }
-  .hero { padding:70px 0 50px; }
+  .hero { padding:60px 0 40px; }
   .hero h1 { letter-spacing:-2px; }
   .card { padding:17px; }
-  .prob-box { text-align:left; }
-  .viewer iframe { height:480px; }
+  .metric { text-align:left; }
 }
 </style>
 </head>
 
 <body>
-
 <div class="container">
 
 <nav>
   <div class="logo">GHOST<span> EQUATION</span></div>
   <div class="navlinks">
-    <a href="#about">About</a>
-    <a href="#documents">Documents</a>
+    <a href="#equations">Equations</a>
     <a href="#observer">Observer</a>
   </div>
 </nav>
 
 <header class="hero">
-  <div class="eyebrow">Independent Research Project</div>
+  <div class="eyebrow">The Ghost Equation</div>
   <h1>GHOST <span>EQUATION</span></h1>
   <p>
-    Exploring mathematical models, adaptive systems,
-    probabilistic behavior and experimental computational
-    architectures.
+    Causal mathematical framework and adaptive system identification model
+    for non-intelligent residual phenomena.
   </p>
   <div class="hero-actions">
-    <a href="#documents"><button class="primary">Explore Documents</button></a>
+    <a href="#equations"><button class="primary">View Equations</button></a>
     <a href="#observer"><button>Launch Observer</button></a>
   </div>
 </header>
 
-<section class="section" id="about">
+<section class="section" id="equations">
   <div class="section-heading">
-    <div class="eyebrow">01 / Overview</div>
-    <h2>About the Project</h2>
-    <p>A home for the theory, experiments and implementations.</p>
-  </div>
-
-  <div class="grid">
-    <div class="feature">
-      <div class="tag">Research</div>
-      <h3>Ghost Equation</h3>
-      <p>
-        A developing research concept. Its documentation,
-        mathematical foundations and experimental findings
-        are collected here.
-      </p>
-    </div>
-
-    <div class="feature">
-      <div class="tag">Simulation</div>
-      <h3>Adaptive Observer</h3>
-      <p>
-        An interactive model interface for exploring
-        stimulus scores, environmental variables and
-        predicted hunt probability.
-      </p>
-    </div>
-
-    <div class="feature">
-      <div class="tag">Archive</div>
-      <h3>Research Documents</h3>
-      <p>
-        Technical papers, notes, model exports and
-        experimental records in one place.
-      </p>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="documents">
-  <div class="section-heading">
-    <div class="eyebrow">02 / Archive</div>
-    <h2>Research Documents</h2>
-    <p>Drop your documents below to preview them locally.</p>
+    <div class="eyebrow">01 / Mathematical Architecture</div>
+    <h2>Core Equations</h2>
+    <p>Coupled entity dynamics and adaptive observer prediction equations.</p>
   </div>
 
   <div class="card">
-    <div class="dropzone" id="dropzone">
-      <strong>Drop documents here</strong>
-      <p>PDF, TXT, Markdown and HTML files supported</p>
-      <button class="primary" id="browseBtn">Browse Files</button>
-      <input id="fileInput" type="file" multiple
-        accept=".pdf,.txt,.md,.markdown,.html,.htm"
-        hidden>
+    <div class="eq-box">
+      <div class="eq-title">Total Energy Score — S(t)</div>
+      <div class="eq-formula">S(t) = R · [ E₀ · e^(-g · t) + (w₁·I + w₂·F + w₃·D + w₄·A + w₅·L + w₆·Q + w₇·X + w₈·M - w₉·H) ] + N</div>
     </div>
 
-    <div class="documents" id="documentsList"></div>
+    <div class="eq-box">
+      <div class="eq-title">Dynamic Threshold &amp; Hunt Latch — T(t)</div>
+      <div class="eq-formula">T(t) = max(T_min, T₀ - d · C(t) - h · G_prev)</div>
+    </div>
 
-    <div class="viewer" id="viewer">
-      <div class="viewer-header">
-        <strong id="viewerTitle">Document Preview</strong>
-        <button id="closeViewer">Close</button>
-      </div>
-      <div id="viewerContent"></div>
+    <div class="eq-box">
+      <div class="eq-title">Cumulative Provocation — C(t)</div>
+      <div class="eq-formula">C(t) = clip(0.85 · C(t-1) + Q(t), 0.0, 4.0)</div>
+    </div>
+
+    <div class="eq-box">
+      <div class="eq-title">Binary Manifestation Rule — G(t)</div>
+      <div class="eq-formula">G(t) = 1  if  S(t) ≥ T(t)    |    G(t) = 0  if  S(t) &lt; T(t)</div>
+    </div>
+
+    <div class="eq-box" style="margin-bottom:0">
+      <div class="eq-title">Adaptive AI Prediction Equation — P(t)</div>
+      <div class="eq-formula">P(t) = 1 / (1 + e^(-k · (S_est(t) - T_est(t))))</div>
     </div>
   </div>
 </section>
 
 <section class="section" id="observer">
   <div class="section-heading">
-    <div class="eyebrow">03 / Interactive Model</div>
-    <h2>Adaptive Ghost Observer</h2>
-    <p>
-      Adjust stimulus scores and state variables to test
-      live hunt probability.
-    </p>
+    <div class="eyebrow">02 / Adaptive Observer</div>
+    <h2>Interactive Score Tuner</h2>
+    <p>Adjust stimulus scores and state variables to run ONNX model inference.</p>
   </div>
 
   <div class="card">
@@ -483,14 +341,23 @@ footer {
       <div>
         <h3 style="margin:0">Model Inference</h3>
         <div class="muted" style="font-size:.85rem">
-          ONNX Runtime Web
+          adaptive_ghost_observer.onnx + adaptive_ghost_observer.onnx.data
         </div>
       </div>
-      <div class="prob-box">
-        <div class="muted" style="font-size:.75rem">
-          HUNT PROBABILITY P(G=1)
+
+      <div class="metrics">
+        <div class="metric">
+          <small>S_est(t)</small>
+          <strong id="sDisplay">--</strong>
         </div>
-        <div id="probDisplay" class="prob-val">--%</div>
+        <div class="metric">
+          <small>T_est(t)</small>
+          <strong id="tDisplay">--</strong>
+        </div>
+        <div class="metric">
+          <small>TRIGGER PROBABILITY P(t)</small>
+          <strong id="probDisplay" class="prob-val">--%</strong>
+        </div>
       </div>
     </div>
 
@@ -502,216 +369,107 @@ footer {
 
     <div class="actions">
       <button id="presetCalm">Calm / Reset</button>
-      <button id="presetProvoke">Provoke Phase</button>
-      <button id="presetEscape">Escape + Amulet</button>
+      <button id="presetProvoke">Sustained Provocation</button>
+      <button id="presetEscape">Decoupled Escape</button>
       <button id="presetRandom">Randomize Scores</button>
     </div>
   </div>
 
   <div class="card">
-    <h3>9 Stimulus Scores (0.00 – 1.00)</h3>
+    <h3>Stimulus Inputs (0.00 – 1.00)</h3>
     <div id="stimuliGrid" class="grid"></div>
   </div>
 
   <div class="card">
-    <h3>Environment & State Parameters</h3>
+    <h3>State &amp; Coupling Variables</h3>
     <div id="envGrid" class="grid"></div>
   </div>
 </section>
 
 <footer>
-  GHOST EQUATION · Independent Research & Experimental Systems
+  The Ghost Equation · Adaptive System Identification
 </footer>
 
 </div>
 
 <script>
-/* ==========================================
-   DOCUMENT ARCHIVE
-   ========================================== */
+// Array order matches training tensor:
+// [Happiness (H), Anger (A), Distress (D), Excitement (X), Fear (F), Interruption (I), Grief / Longing (L), Direct Provocation (Q), Cycle & Event Boost (M)]
+const STIMULUS_INPUTS = [
+  { key: "H", label: "Happiness (H)", damping: true },
+  { key: "A", label: "Anger (A)" },
+  { key: "D", label: "Distress (D)" },
+  { key: "X", label: "Excitement (X)" },
+  { key: "F", label: "Fear (F)" },
+  { key: "I", label: "Interruption (I)" },
+  { key: "L", label: "Grief / Longing (L)" },
+  { key: "Q", label: "Direct Provocation (Q)" },
+  { key: "M", label: "Cycle & Event Boost (M)" }
+];
 
-const documents = [];
+const STATE_INPUTS = [
+  { key: "t", label: "Elapsed Time (t)", min: 0, max: 60, step: 0.5, val: 12 },
+  { key: "R", label: "Soul Resonance (R)", min: 0.1, max: 1.5, step: 0.05, val: 1.0 },
+  { key: "C", label: "Cumulative Provocation (C)", min: 0.0, max: 4.0, step: 0.05, val: 0.0 },
+  { key: "G_prev", label: "Previous State (G_prev)", min: 0, max: 1, step: 1, val: 0 }
+];
 
-const dropzone = document.getElementById("dropzone");
-const fileInput = document.getElementById("fileInput");
-const documentsList = document.getElementById("documentsList");
-const viewer = document.getElementById("viewer");
-const viewerContent = document.getElementById("viewerContent");
-const viewerTitle = document.getElementById("viewerTitle");
-
-document.getElementById("browseBtn").onclick = () =>
-  fileInput.click();
-
-fileInput.onchange = e => {
-  addFiles(e.target.files);
-  fileInput.value = "";
+// Learned observer parameters from training run for live S_est(t) and T_est(t) readout
+const LEARNED = {
+  g: 0.02841,
+  E0: 1.9409,
+  weights: [-0.1005, 0.6387, 0.5366, 0.3564, 1.0516, 1.2096, 0.8782, 1.1486, 1.0335],
+  T0: 2.428,
+  d: 0.284,
+  h: 0.733,
+  T_min: 0.5
 };
-
-["dragenter","dragover"].forEach(event => {
-  dropzone.addEventListener(event,e => {
-    e.preventDefault();
-    dropzone.classList.add("dragover");
-  });
-});
-
-["dragleave","drop"].forEach(event => {
-  dropzone.addEventListener(event,e => {
-    e.preventDefault();
-    dropzone.classList.remove("dragover");
-  });
-});
-
-dropzone.addEventListener("drop",e =>
-  addFiles(e.dataTransfer.files)
-);
-
-function addFiles(files) {
-  Array.from(files).forEach(file => {
-    const ext = file.name.split(".").pop().toLowerCase();
-
-    if (!["pdf","txt","md","markdown","html","htm"].includes(ext)) {
-      alert("Unsupported file: " + file.name);
-      return;
-    }
-
-    documents.push({
-      name:file.name,
-      file:file,
-      type:ext
-    });
-  });
-
-  renderDocuments();
-}
-
-function renderDocuments() {
-  documentsList.innerHTML = "";
-
-  documents.forEach((doc,index) => {
-    const card = document.createElement("div");
-    card.className = "doc";
-
-    const type = document.createElement("small");
-    type.textContent = doc.type.toUpperCase();
-
-    const title = document.createElement("h4");
-    title.textContent = doc.name;
-
-    const desc = document.createElement("p");
-    desc.textContent =
-      (doc.file.size / 1024).toFixed(1) + " KB";
-
-    const actions = document.createElement("div");
-    actions.className = "doc-actions";
-
-    const preview = document.createElement("button");
-    preview.textContent = "Preview";
-    preview.onclick = () => openDocument(index);
-
-    const remove = document.createElement("button");
-    remove.textContent = "Remove";
-    remove.onclick = () => {
-      documents.splice(index,1);
-      renderDocuments();
-      viewer.style.display = "none";
-    };
-
-    actions.append(preview,remove);
-    card.append(type,title,desc,actions);
-    documentsList.appendChild(card);
-  });
-}
-
-async function openDocument(index) {
-  const doc = documents[index];
-
-  viewer.style.display = "block";
-  viewerTitle.textContent = doc.name;
-  viewerContent.innerHTML = "";
-
-  if (doc.type === "pdf") {
-    const url = URL.createObjectURL(doc.file);
-    const iframe = document.createElement("iframe");
-    iframe.src = url;
-    viewerContent.appendChild(iframe);
-    return;
-  }
-
-  const text = await doc.file.text();
-
-  if (doc.type === "html" || doc.type === "htm") {
-    const iframe = document.createElement("iframe");
-    iframe.setAttribute("sandbox","");
-    viewerContent.appendChild(iframe);
-    iframe.srcdoc = text;
-    return;
-  }
-
-  const pre = document.createElement("pre");
-  pre.className = "viewer-content";
-  pre.textContent = text;
-  viewerContent.appendChild(pre);
-}
-
-document.getElementById("closeViewer").onclick = () =>
-  viewer.style.display = "none";
-
-
-/* ==========================================
-   ADAPTIVE GHOST OBSERVER
-   ========================================== */
-
-const STIMULUS_NAMES = [
-  "Happiness",
-  "Anger",
-  "Distress",
-  "Excitement",
-  "Fear",
-  "Interruption",
-  "Grief",
-  "Provocation",
-  "Cycle_Boost"
-];
-
-const ENV_CONFIGS = [
-  {key:"t",label:"Time Elapsed (t)",min:0,max:60,step:0.5,val:12},
-  {key:"r",label:"Resonance / Multiplier (r)",min:0.1,max:2,step:0.05,val:1},
-  {key:"c",label:"Cumulative Provocation (c)",min:0,max:4,step:0.05,val:0},
-  {key:"g_prev",label:"Previous Hunt State (g_prev)",min:0,max:1,step:1,val:0}
-];
 
 let session = null;
 let inferenceVersion = 0;
 
 const stimValues = new Array(9).fill(0);
-const envValues = {
-  t:12,
-  r:1,
-  c:0,
-  g_prev:0
-};
+const stateValues = { t: 12, R: 1.0, C: 0.0, G_prev: 0 };
 
 const stimuliGrid = document.getElementById("stimuliGrid");
 const envGrid = document.getElementById("envGrid");
 const probDisplay = document.getElementById("probDisplay");
+const sDisplay = document.getElementById("sDisplay");
+const tDisplay = document.getElementById("tDisplay");
 const probBar = document.getElementById("probBar");
 const statusMsg = document.getElementById("statusMsg");
 
+function updateEquationReadout() {
+  const residual = LEARNED.E0 * Math.exp(-LEARNED.g * stateValues.t);
+  let triggers = 0;
+  for (let i = 0; i < 9; i++) {
+    triggers += LEARNED.weights[i] * stimValues[i];
+  }
+  const sEst = stateValues.R * (residual + triggers);
+  const tEst = Math.max(
+    LEARNED.T_min,
+    LEARNED.T0 - LEARNED.d * stateValues.C - LEARNED.h * stateValues.G_prev
+  );
+
+  sDisplay.textContent = sEst.toFixed(2);
+  tDisplay.textContent = tEst.toFixed(2);
+}
+
 function buildSliders() {
-  STIMULUS_NAMES.forEach((name,idx) => {
+  STIMULUS_INPUTS.forEach((item, idx) => {
     const div = document.createElement("div");
     div.className = "ctrl";
 
     const label = document.createElement("label");
     const nameSpan = document.createElement("span");
-    nameSpan.textContent = idx + ": " + name;
+    nameSpan.textContent = item.label;
 
     const valSpan = document.createElement("span");
     valSpan.className = "val";
     valSpan.id = "s_val_" + idx;
     valSpan.textContent = "0.00";
 
-    label.append(nameSpan,valSpan);
+    label.append(nameSpan, valSpan);
 
     const input = document.createElement("input");
     input.type = "range";
@@ -720,17 +478,18 @@ function buildSliders() {
     input.step = 0.01;
     input.value = 0;
 
-    input.addEventListener("input",() => {
+    input.addEventListener("input", () => {
       stimValues[idx] = Number(input.value);
       valSpan.textContent = stimValues[idx].toFixed(2);
+      updateEquationReadout();
       runInference();
     });
 
-    div.append(label,input);
+    div.append(label, input);
     stimuliGrid.appendChild(div);
   });
 
-  ENV_CONFIGS.forEach(cfg => {
+  STATE_INPUTS.forEach(cfg => {
     const div = document.createElement("div");
     div.className = "ctrl";
 
@@ -741,10 +500,9 @@ function buildSliders() {
     const valSpan = document.createElement("span");
     valSpan.className = "val";
     valSpan.id = "e_val_" + cfg.key;
-    valSpan.textContent =
-      cfg.val.toFixed(cfg.step === 1 ? 0 : 2);
+    valSpan.textContent = cfg.val.toFixed(cfg.step === 1 ? 0 : 2);
 
-    label.append(nameSpan,valSpan);
+    label.append(nameSpan, valSpan);
 
     const input = document.createElement("input");
     input.type = "range";
@@ -754,74 +512,64 @@ function buildSliders() {
     input.value = cfg.val;
     input.id = "e_in_" + cfg.key;
 
-    input.addEventListener("input",() => {
-      envValues[cfg.key] = Number(input.value);
-      valSpan.textContent = envValues[cfg.key].toFixed(
-        cfg.step === 1 ? 0 : 2
-      );
+    input.addEventListener("input", () => {
+      stateValues[cfg.key] = Number(input.value);
+      valSpan.textContent = stateValues[cfg.key].toFixed(cfg.step === 1 ? 0 : 2);
+      updateEquationReadout();
       runInference();
     });
 
-    div.append(label,input);
+    div.append(label, input);
     envGrid.appendChild(div);
   });
+
+  updateEquationReadout();
 }
 
-function applyState(stims,env) {
-  stims.forEach((v,idx) => {
+function applyState(stims, st) {
+  stims.forEach((v, idx) => {
     stimValues[idx] = v;
-    document.getElementById("s_val_" + idx).textContent =
-      v.toFixed(2);
-
+    document.getElementById("s_val_" + idx).textContent = v.toFixed(2);
     stimuliGrid.querySelectorAll("input")[idx].value = v;
   });
 
-  Object.entries(env).forEach(([key,value]) => {
-    envValues[key] = value;
-
-    const cfg = ENV_CONFIGS.find(c => c.key === key);
+  Object.entries(st).forEach(([key, value]) => {
+    stateValues[key] = value;
+    const cfg = STATE_INPUTS.find(c => c.key === key);
     document.getElementById("e_in_" + key).value = value;
-    document.getElementById("e_val_" + key).textContent =
-      value.toFixed(cfg.step === 1 ? 0 : 2);
+    document.getElementById("e_val_" + key).textContent = value.toFixed(cfg && cfg.step === 1 ? 0 : 2);
   });
 
+  updateEquationReadout();
   runInference();
 }
 
 async function runInference() {
   const version = ++inferenceVersion;
-
   if (!session) return;
 
   try {
     const feeds = {
-      t:new ort.Tensor("float32",Float32Array.from([envValues.t]),[1,1]),
-      stimuli:new ort.Tensor("float32",Float32Array.from(stimValues),[1,9]),
-      r:new ort.Tensor("float32",Float32Array.from([envValues.r]),[1,1]),
-      c:new ort.Tensor("float32",Float32Array.from([envValues.c]),[1,1]),
-      g_prev:new ort.Tensor("float32",Float32Array.from([envValues.g_prev]),[1,1])
+      t: new ort.Tensor("float32", Float32Array.from([stateValues.t]), [1, 1]),
+      stimuli: new ort.Tensor("float32", Float32Array.from(stimValues), [1, 9]),
+      r: new ort.Tensor("float32", Float32Array.from([stateValues.R]), [1, 1]),
+      c: new ort.Tensor("float32", Float32Array.from([stateValues.C]), [1, 1]),
+      g_prev: new ort.Tensor("float32", Float32Array.from([stateValues.G_prev]), [1, 1])
     };
 
     const results = await session.run(feeds);
-
     if (version !== inferenceVersion) return;
 
-    const outTensor = results.prob ||
-      results[Object.keys(results)[0]];
-
-    const prob = Math.max(0,Math.min(1,outTensor.data[0]));
+    const outTensor = results.prob || results[Object.keys(results)[0]];
+    const prob = Math.max(0, Math.min(1, outTensor.data[0]));
     const pct = (prob * 100).toFixed(1);
 
     probDisplay.textContent = pct + "%";
-    probDisplay.style.color =
-      prob >= 0.5 ? "#fb7185" : "#60e6d0";
-
+    probDisplay.style.color = prob >= 0.5 ? "#fb7185" : "#60e6d0";
     probBar.style.width = pct + "%";
-
-  } catch(err) {
+  } catch (err) {
     if (version === inferenceVersion) {
-      statusMsg.textContent =
-        "Inference error: " + err.message;
+      statusMsg.textContent = "Inference error: " + err.message;
     }
   }
 }
@@ -832,55 +580,38 @@ async function init() {
   try {
     session = await ort.InferenceSession.create(
       "./adaptive_ghost_observer.onnx",
-      {executionProviders:["wasm"]}
+      { executionProviders: ["wasm"] }
     );
-
-    statusMsg.textContent =
-      "ONNX model loaded successfully.";
-
+    statusMsg.textContent = "Loaded adaptive_ghost_observer.onnx + adaptive_ghost_observer.onnx.data";
     runInference();
-
-  } catch(err) {
+  } catch (err) {
     statusMsg.textContent =
       "Model loading failed: " + err.message +
-      ". Check that the ONNX file is beside index.html.";
+      ". Serve over HTTP with both ONNX files beside this page.";
   }
 }
 
+// [H, A, D, X, F, I, L, Q, M]
 document.getElementById("presetCalm").onclick = () =>
-  applyState(
-    [0,0,0,0,0,0,0,0,0],
-    {t:12,r:1,c:0,g_prev:0}
-  );
+  applyState([0, 0, 0, 0, 0, 0, 0, 0, 0], { t: 12, R: 1.0, C: 0.0, G_prev: 0 });
 
 document.getElementById("presetProvoke").onclick = () =>
-  applyState(
-    [0,.5,.5,.2,.6,.8,.4,.95,.5],
-    {t:12,r:1,c:2.5,g_prev:1}
-  );
+  applyState([0.0, 0.5, 0.5, 0.2, 0.6, 0.8, 0.4, 0.95, 0.5], { t: 12, R: 1.0, C: 2.5, G_prev: 1 });
 
 document.getElementById("presetEscape").onclick = () =>
-  applyState(
-    [.8,0,.1,0,.1,0,.1,0,.5],
-    {t:12,r:.25,c:.5,g_prev:0}
-  );
+  applyState([0.8, 0.0, 0.1, 0.0, 0.1, 0.0, 0.1, 0.0, 0.5], { t: 12, R: 0.25, C: 0.5, G_prev: 0 });
 
 document.getElementById("presetRandom").onclick = () => {
-  const randomStims = stimValues.map(() =>
-    Number(Math.random().toFixed(2))
-  );
-
-  applyState(randomStims,{
-    t:Number((Math.random()*60).toFixed(1)),
-    r:Number((.1+Math.random()*1.4).toFixed(2)),
-    c:Number((Math.random()*4).toFixed(2)),
-    g_prev:Math.random() >= .5 ? 1 : 0
+  const randomStims = stimValues.map(() => Number(Math.random().toFixed(2)));
+  applyState(randomStims, {
+    t: Number((Math.random() * 60).toFixed(1)),
+    R: Number((0.1 + Math.random() * 1.4).toFixed(2)),
+    C: Number((Math.random() * 4).toFixed(2)),
+    G_prev: Math.random() >= 0.5 ? 1 : 0
   });
 };
 
 init();
 </script>
-
 </body>
-  </html>
-  
+</html>
